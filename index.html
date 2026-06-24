@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Anti-FOUC: apply theme class before first paint -->
+  <script>
+    (function () {
+      var s = localStorage.getItem('theme');
+      var d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (s === 'dark' || (!s && d)) document.documentElement.classList.add('dark');
+    }());
+  </script>
+
+  <!-- ── Edit these ── -->
+  <title>Pyae Phyo Aung</title>
+  <meta name="description" content="Portfolio of Your Name — developer, designer, builder.">
+
+  <!-- Open Graph (social share previews) -->
+  <meta property="og:title"       content="Your Name — Portfolio">
+  <meta property="og:description" content="Portfolio of Your Name — developer, designer, builder.">
+  <meta property="og:type"        content="website">
+
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+<body>
+
+  <!-- Background layers -->
+  <div class="bg-gradient" aria-hidden="true"></div>
+  <canvas id="bubble-canvas" aria-hidden="true"></canvas>
+
+  <!-- ══════════════════════════════════════════
+       NAV
+  ══════════════════════════════════════════ -->
+  <nav role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <!-- ✏ Replace "YN" with your initials or logo -->
+      <a href="#hero" class="nav-logo" aria-label="Back to top">PPA</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Theme toggle -->
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme">
+          <!-- Moon: shown in light mode -->
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <!-- Sun: shown in dark mode -->
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+
+        <!-- Hamburger (mobile only) -->
+        <button class="nav-hamburger" id="nav-hamburger"
+                aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ══════════════════════════════════════════
+         HERO
+         ✏ Edit your name, tagline, and bio below
+    ══════════════════════════════════════════ -->
+    <section id="hero">
+      <div class="hero-inner">
+
+        <!-- ── Text column ── -->
+        <div class="hero-content">
+
+          <!-- ✏ Your name -->
+          <h1>Pyae Phyo Aung</h1>
+
+          <!-- ✏ A punchy one-liner about what you do -->
+          <p class="hero-tagline">Performance Marketer &middot; E-Commerce Growth Consultant</p>
+
+          <!-- ✏ 2–3 sentence bio -->
+          <p class="hero-bio">
+            I help businesses increase revenue through performance advertising, conversion optimization, 
+            and data-driven growth strategies across international markets.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              View Projects
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                   stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-glass">Get in Touch</a>
+          </div>
+
+          <div class="scroll-hint" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round">
+              <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+            Scroll to explore
+          </div>
+
+        </div>
+
+        <!-- ── Photo column ── -->
+        <figure class="hero-photo" aria-label="Profile photo">
+          <div class="hero-photo-wrap glass-card">
+            <!--
+              ✏ TO ADD YOUR PHOTO:
+              1. Copy your image to assets/img/photo.jpg
+              2. Replace the placeholder div below with:
+                 <img src="assets/img/photo.jpg" alt="Your Name">
+            -->
+            <img src="assets/img/pp.png" alt="My photo">
+          </div>
+        </figure>
+
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════
+         PROJECTS
+         ✏ Each .project-card is one project.
+           Duplicate / remove cards as needed.
+    ══════════════════════════════════════════ -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+
+        <!-- Project 1
+             ✏ When ready: copy project.html → project-one.html, fill in content,
+               then change href below to "project-one.html" -->
+        <article class="glass-card project-card">
+          <span class="project-tag">E-commerce</span>
+          <h3>Nanit D2C Site</h3>
+          <p>Nanit.ae is the first direct-to-consumer (D2C) Shopify store for TruCare in the UAE and GCC markets,</p>
+          <div class="project-card-footer">
+            <div class="project-tech">
+              <span class="tech-badge">Shopify</span>
+              <span class="tech-badge">E-commerce</span>
+            </div>
+            <a href="nanit.html" class="project-link">
+              View &nbsp;&#8594;
+            </a>
+          </div>
+        </article>
+
+
+        <!-- Project 3
+             ✏ Copy project.html → project-three.html, update href below -->
+        <article class="glass-card project-card">
+          <span class="project-tag">Digital Wallet</span>
+          <h3>ONE Cash</h3>
+          <p>Optimizing campaigns across the entire customer journey, from upper-funnel awareness to lower-funnel conversions and win-back.</p>
+          <div class="project-card-footer">
+            <div class="project-tech">
+              <span class="tech-badge">App Marketing</span>
+              <span class="tech-badge">Acquisition</span>
+            </div>
+            <a href="onecash.html" class="project-link">
+              View &nbsp;&#8594;
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2
+             ✏ Copy project.html → project-two.html, update href below -->
+        <article class="glass-card project-card">
+          <span class="project-tag">B2B Website</span>
+          <h3>Mandalay Yoma</h3>
+          <p>Modern informational B2B website project to showcase B2B services, establish credibility, and generate leads.</p>
+          <div class="project-card-footer">
+            <div class="project-tech">
+              <span class="tech-badge">UI/ UX</span>
+              <span class="tech-badge">Framer</span>
+            </div>
+            <a href="my.html" class="project-link">
+              View &nbsp;&#8594;
+            </a>
+          </div>
+        </article>
+
+
+        <!-- Project 4
+             ✏ Copy project.html → project-four.html, update href below -->
+        <article class="glass-card project-card">
+          <span class="project-tag">SAAS</span>
+          <h3>Better HR</h3>
+          <p>Establish Better HR as an industry authority while driving qualified leads and fostering meaningful connections with HR professionals.</p>
+          <div class="project-card-footer">
+            <div class="project-tech">
+              <span class="tech-badge">Growth Marketing</span>
+              <span class="tech-badge">Lead Gen</span>
+            </div>
+            <a href="betterhr.html" class="project-link">
+              View &nbsp;&#8594;
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════
+         SKILLS
+         ✏ Edit the groups and pill labels below.
+           Add / remove groups freely.
+    ══════════════════════════════════════════ -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills-container glass-card">
+
+        <div class="skills-group">
+          <p class="skills-group-label">ACQUISITION</p>
+          <div class="skills-pills">
+            <!-- ✏ Your languages -->
+            <span class="skill-pill">Meta</span>
+            <span class="skill-pill">Google</span>
+            <span class="skill-pill">LinkedIn</span>
+            <span class="skill-pill">App Marketing</span>
+            <span class="skill-pill">Lead Generation</span>
+          </div>
+        </div>
+
+        <div class="skills-group">
+          <p class="skills-group-label">CONVERSION</p>
+          <div class="skills-pills">
+            <!-- ✏ Your frameworks -->
+            <span class="skill-pill">CRO</span>
+            <span class="skill-pill">Funnel Optimization</span>
+            <span class="skill-pill">E-commerce</span>
+            <span class="skill-pill">UI/ UX optimization</span>
+          </div>
+        </div>
+
+        <div class="skills-group">
+          <p class="skills-group-label">ANALYTICS</p>
+          <div class="skills-pills">
+            <!-- ✏ Your tools -->
+            <span class="skill-pill">GA4</span>
+            <span class="skill-pill">GTM</span>
+            <span class="skill-pill">Looker Studio</span>
+            <span class="skill-pill">A/B Testing</span>
+            <span class="skill-pill">Attribution</span>
+          </div>
+        </div>
+
+        <div class="skills-group">
+          <p class="skills-group-label">GROWTH</p>
+          <div class="skills-pills">
+            <!-- ✏ Your tools -->
+            <span class="skill-pill">Market Expansion</span>
+            <span class="skill-pill">HubSpot &amp; Klaviyo </span>
+            <span class="skill-pill">Automation</span>
+            <span class="skill-pill">Go-to-Market</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════
+         EXPERIENCE
+         ✏ Add company URLs where marked.
+           Remove .exp-badge from any past roles.
+    ══════════════════════════════════════════ -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="experience-list">
+
+        <!-- Role 1 -->
+        <article class="glass-card experience-card">
+          <div class="exp-top">
+            <div class="exp-title-group">
+              <h3 class="exp-position">Performance Marketing Specialist</h3>
+              <!-- ✏ Add company URL -->
+              <a href="https://www.trucarefzc.com" class="exp-company" target="_blank" rel="noopener">
+                TruCare FZC
+              </a>
+            </div>
+            <span class="exp-badge">
+              <span class="exp-dot" aria-hidden="true"></span>
+              Current
+            </span>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-location">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Dubai, UAE &middot; Remote
+            </span>
+            <span class="exp-period">Aug 2024 &ndash; Present</span>
+          </div>
+        </article>
+
+        <!-- Role 2 -->
+        <article class="glass-card experience-card">
+          <div class="exp-top">
+            <div class="exp-title-group">
+              <h3 class="exp-position">Performance Marketing Specialist</h3>
+              <!-- ✏ Add company URL -->
+              <a href="https://onecashye.com/" class="exp-company" target="_blank" rel="noopener">
+                One Cash Wallet
+              </a>
+            </div>
+            <span class="exp-badge">
+              <span class="exp-dot" aria-hidden="true"></span>
+              Current
+            </span>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-location">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Sana&apos;a, Yemen &middot; Remote
+            </span>
+            <span class="exp-period">Jan 2025 &ndash; Present</span>
+          </div>
+        </article>
+
+        <!-- Role 3 -->
+        <article class="glass-card experience-card">
+          <div class="exp-top">
+            <div class="exp-title-group">
+              <h3 class="exp-position">Marketing Consultant</h3>
+              <!-- ✏ Add company URL -->
+              <a href="https://yomamandalay.com/" class="exp-company" target="_blank" rel="noopener">
+                Mandalay Yoma
+              </a>
+            </div>
+            <span class="exp-badge">
+              <span class="exp-dot" aria-hidden="true"></span>
+              Current
+            </span>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-location">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Yangon, Myanmar &middot; Remote
+            </span>
+            <span class="exp-period">Nov 2023 &ndash; Present</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════
+         EDUCATION & CERTIFICATIONS
+         ✏ Add credential URLs where marked.
+    ══════════════════════════════════════════ -->
+    <section id="certifications">
+      <h2>Education &amp; Certifications</h2>
+      <div class="credentials-stack">
+
+        <!-- Education -->
+        <div>
+          <p class="credentials-label">Education</p>
+          <div class="glass-card edu-card">
+            <h3 class="edu-degree">Bachelor of Business Management</h3>
+            <span class="edu-institution">National Management Degree College</span>
+            <div class="edu-meta">
+              <span>Yangon, Myanmar</span>
+              <span class="edu-sep">&middot;</span>
+              <span>2012 &ndash; 2016</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional Certifications -->
+        <div>
+          <p class="credentials-label">Professional Certifications</p>
+          <div class="glass-card certs-card">
+
+            <div class="cert-item">
+              <div class="cert-info">
+                <!-- ✏ Add credential URL -->
+                <a href="https://coursera.org/share/bfc3195993a027b09b77d4b2f34ee0f5" class="cert-name" target="_blank" rel="noopener">
+                  Vibe Coding for Beginners: From Zero to App
+                </a>
+                <div class="cert-meta">
+                  <span>Google Cloud</span>
+                  <span class="cert-sep">&middot;</span>
+                  <span>Apr 2026</span>
+                </div>
+              </div>
+              <a href="https://coursera.org/share/bfc3195993a027b09b77d4b2f34ee0f5" class="cert-link" target="_blank" rel="noopener" aria-label="See Credential">&#8594;</a>
+            </div>
+
+            <div class="cert-item">
+              <div class="cert-info">
+                <!-- ✏ Add credential URL -->
+                <a href="https://drive.google.com/file/d/1ylwrR7U3ROseYCxhzwVe8TwL1d9lVZIe/view?usp=sharing" class="cert-name" target="_blank" rel="noopener">
+                  Amazon Ads Foundation
+                </a>
+                <div class="cert-meta">
+                  <span>Amazon</span>
+                  <span class="cert-sep">&middot;</span>
+                  <span>Nov 2025</span>
+                </div>
+              </div>
+              <a href="https://drive.google.com/file/d/1ylwrR7U3ROseYCxhzwVe8TwL1d9lVZIe/view?usp=sharing" class="cert-link" target="_blank" rel="noopener" aria-label="See Credential">&#8594;</a>
+            </div>
+
+            <div class="cert-item">
+              <div class="cert-info">
+                <!-- ✏ Add credential URL -->
+                <a href="https://coursera.org/share/f98a80a29f7a578694987fb978d6d7a4" class="cert-name" target="_blank" rel="noopener">
+                  Google AI Essentials
+                </a>
+                <div class="cert-meta">
+                  <span>Google</span>
+                  <span class="cert-sep">&middot;</span>
+                  <span>Nov 2025</span>
+                </div>
+              </div>
+              <a href="https://coursera.org/share/f98a80a29f7a578694987fb978d6d7a4" class="cert-link" target="_blank" rel="noopener" aria-label="See Credential">&#8594;</a>
+            </div>
+
+            <div class="cert-item">
+              <div class="cert-info">
+                <!-- ✏ Add credential URL -->
+                <a href="https://skillshop.credential.net/69b8d909-982d-4eff-9e51-ccbeef9a76c1" class="cert-name" target="_blank" rel="noopener">
+                  Google Analytics Certification
+                </a>
+                <div class="cert-meta">
+                  <span>Google</span>
+                  <span class="cert-sep">&middot;</span>
+                  <span>Jun 2024</span>
+                </div>
+              </div>
+              <a href="https://skillshop.credential.net/69b8d909-982d-4eff-9e51-ccbeef9a76c1" class="cert-link" target="_blank" rel="noopener" aria-label="See Credential">&#8594;</a>
+            </div>
+
+            <div class="cert-item">
+              <div class="cert-info">
+                <!-- ✏ Add credential URL -->
+                <a href="https://www.coursera.org/account/accomplishments/records/Y7ZZ2G5CZ82B" class="cert-name" target="_blank" rel="noopener">
+                  Statistics for Marketing
+                </a>
+                <div class="cert-meta">
+                  <span>Meta Academy</span>
+                  <span class="cert-sep">&middot;</span>
+                  <span>Oct 2023</span>
+                </div>
+              </div>
+              <a href="https://www.coursera.org/account/accomplishments/records/Y7ZZ2G5CZ82B" class="cert-link" target="_blank" rel="noopener" aria-label="See Credential">&#8594;</a>
+            </div>
+
+            <div class="cert-item">
+              <div class="cert-info">
+                <!-- ✏ Add credential URL -->
+                <a href="javascript:void(0)" class="cert-name" target="_blank" rel="noopener">
+                  SEO Fundamentals
+                </a>
+                <div class="cert-meta">
+                  <span>HubSpot Academy</span>
+                  <span class="cert-sep">&middot;</span>
+                  <span>May 2023</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cert-item">
+              <div class="cert-info">
+                <!-- ✏ Add credential URL -->
+                <a href="https://www.coursera.org/account/accomplishments/records/EB3L2PW3WCWP" class="cert-name" target="_blank" rel="noopener">
+                  Project Initiation Fundamentals
+                </a>
+                <div class="cert-meta">
+                  <span>Google</span>
+                  <span class="cert-sep">&middot;</span>
+                  <span>Mar 2023</span>
+                </div>
+              </div>
+              <a href="https://www.coursera.org/account/accomplishments/records/EB3L2PW3WCWP" class="cert-link" target="_blank" rel="noopener" aria-label="See Credential">&#8594;</a>
+            </div>
+
+          </div><!-- /.certs-card -->
+        </div>
+
+      </div><!-- /.credentials-stack -->
+    </section>
+
+
+    <!-- ══════════════════════════════════════════
+         CONTACT
+         ✏ Replace email, GitHub, and LinkedIn
+           with your real links.
+    ══════════════════════════════════════════ -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-card glass-card">
+
+        <h3>Let's build something.</h3>
+        <p>Open to new opportunities, collaborations, or just a good conversation.
+           Feel free to reach out.</p>
+
+        <!--
+          ✏ TO ADD YOUR RESUME:
+          1. Save your PDF as assets/resume.pdf
+          2. The button below will automatically link to it
+        -->
+        <a href="https://bit.ly/4tEA5P7" class="btn-download" download>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download Resume
+        </a>
+
+        <div class="contact-links">
+
+          <!-- ✏ Email -->
+          <a href="mailto:ppa.pyaephyo9@gmail.com" class="contact-link">
+            <span class="contact-link-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                   stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </span>
+            <div class="contact-link-text">
+              <strong>Email</strong>
+              <span>ppa.pyaephyo9@gmail.com</span>
+            </div>
+          </a>
+
+          <!-- ✏ LinkedIn -->
+          <a href="https://www.linkedin.com/in/pyae-phyo-aung-pp/"
+             class="contact-link" target="_blank" rel="noopener">
+            <span class="contact-link-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </span>
+            <div class="contact-link-text">
+              <strong>LinkedIn</strong>
+              <span>https://www.linkedin.com/in/pyae-phyo-aung-pp/</span>
+            </div>
+          </a>
+
+
+
+          <!-- ✏ GitHub -->
+          <!-- <a href="https://github.com/yourusername"
+             class="contact-link" target="_blank" rel="noopener">
+            <span class="contact-link-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385
+                         .6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235
+                         -3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695
+                         -.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23
+                         1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605
+                         -2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225
+                         -.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23
+                         .96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23
+                         .66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225
+                         0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22
+                         0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57
+                         A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+            </span>
+            <div class="contact-link-text">
+              <strong>GitHub</strong>
+              <span>github.com/yourusername</span>
+            </div>
+          </a> -->
+          
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+       ✏ Update the name / year
+  ══════════════════════════════════════════ -->
+  <footer>
+    <p>
+      &copy; 2026 Pyae Phyo Aung &mdash;
+      Built by Vibe Coding with Claude &middot;
+      <a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </footer>
+
+  <script src="assets/js/portfolio.js"></script>
+</body>
+</html>

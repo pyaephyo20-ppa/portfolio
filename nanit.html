@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Anti-FOUC: apply theme class before first paint -->
+  <script>
+    (function () {
+      var s = localStorage.getItem('theme');
+      var d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (s === 'dark' || (!s && d)) document.documentElement.classList.add('dark');
+    }());
+  </script>
+
+  <!-- ✏ Edit per project -->
+  <title>Project Name — Pyae Phyo Aung</title>
+  <meta name="description" content="A short description of this project.">
+
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+<body>
+
+  <!-- Background layers -->
+  <div class="bg-gradient" aria-hidden="true"></div>
+  <canvas id="bubble-canvas" aria-hidden="true" style="opacity:0.4"></canvas>
+
+  <!-- ══════════════════════════════════════════
+       NAV  (links point back to index.html)
+  ══════════════════════════════════════════ -->
+  <nav role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Back to portfolio">PPA</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#certifications">Certifications</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme">
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+        <button class="nav-hamburger" id="nav-hamburger"
+                aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section style="padding-top: calc(60px + 3.5rem);">
+
+      <!-- ── Back link ── -->
+      <a href="index.html#projects" class="pd-back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+             stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 5l-7 7 7 7"/>
+        </svg>
+        Back to Projects
+      </a>
+
+      <!-- ══════════════════════════════════════════
+           HEADER
+           ✏ Edit tag, title, subtitle, meta, tech, links
+      ══════════════════════════════════════════ -->
+      <div class="pd-header">
+
+        <!-- ✏ Category / type -->
+        <span class="pd-tag">Performance Marketing</span>
+
+        <!-- ✏ Project name -->
+        <h1 class="pd-title">Nanit UAE & GCC D2C Store</h1>
+
+        <!-- ✏ One punchy line about the project -->
+        <p class="pd-subtitle">
+          Nanit.ae is the first direct-to-consumer (D2C) Shopify store for TruCare
+          in the UAE and GCC markets, cloned from Nanit US 
+          to serve regional customers with localized shopping experiences.
+          Since Nanit lacked a dedicated D2C platform in the region,
+          this project aimed to establish a seamless, locally optimized e-commerce presence—
+          driving demand, improving accessibility, and ensuring compliance with regional preferences.
+
+        </p>
+
+        <!-- ✏ Role · Dates · Location -->
+        <div class="pd-meta">
+          <span>Lead Marketer</span>
+          <span class="pd-meta-sep">&middot;</span>
+          <span>Nov 2023 &ndash; Present</span>
+          <span class="pd-meta-sep">&middot;</span>
+          <span>Remote</span>
+        </div>
+
+        <!-- ✏ Tech / platforms used -->
+        <div class="pd-tech">
+          <span class="tech-badge">E-commerce</span>
+          <span class="tech-badge">Shopify</span>
+          <span class="tech-badge">Sales Conversion</span>
+          <span class="tech-badge">SEO</span>
+        </div>
+
+        <!-- ✏ Replace javascript:void(0) with real URLs -->
+        <div class="pd-cta">
+          <a href="javascript:void(0)" class="btn btn-primary" target="_blank" rel="noopener">
+            Live &nbsp;&#8599;
+          </a>
+          <!-- <a href="javascript:void(0)" class="btn btn-glass" target="_blank" rel="noopener">
+            GitHub &nbsp;&#8599;
+          </a> -->
+        </div>
+
+      </div>
+
+      <!-- ══════════════════════════════════════════
+           MAIN SCREENSHOT
+           ✏ Replace placeholder div with:
+             <img src="assets/img/nanit_store.png" alt="Nanit D2C Store">
+      ══════════════════════════════════════════ -->
+      <div class="pd-screenshot">
+        <img src="assets/img/nanit_store.png" alt="Nanit D2C Store">
+      </div>
+
+      <!-- ══════════════════════════════════════════
+           KEY RESULTS
+           ✏ Replace values and labels with real numbers.
+             Remove this block entirely if you have no metrics yet.
+      ══════════════════════════════════════════ -->
+      <div class="pd-stats">
+
+        <div class="glass-card pd-stat">
+          <!-- ✏ Metric value -->
+          <span class="pd-stat-value">9&times;</span>
+          <!-- ✏ Metric label -->
+          <span class="pd-stat-label">ROAS</span>
+        </div>
+
+        <div class="glass-card pd-stat">
+          <span class="pd-stat-value">< 60 Days</span>
+          <span class="pd-stat-label">Deployment</span>
+        </div>
+
+        <div class="glass-card pd-stat">
+          <span class="pd-stat-value">+ 220k AED</span>
+          <span class="pd-stat-label">Sales within 60 Days</span>
+        </div>
+
+      </div>
+
+      <!-- ══════════════════════════════════════════
+           NARRATIVE
+           ✏ Fill in the three sections below.
+      ══════════════════════════════════════════ -->
+      <div class="pd-content">
+
+        <div>
+          <h3>Objective</h3>
+          <!-- ✏ 2–4 sentences: what gap or pain point triggered this project? -->
+          <p class="pd-section-body">
+            Launch a fully localized, high-converting Shopify store for Nanit in the UAE/GCC to boost regional sales and brand presence.
+          </p>
+        </div>
+
+        <div>
+          <h3>Approach</h3>
+          <p>
+            <ul>
+              <li>Shopify Store Clone: 
+                <p class="pd-section-body">Replicated Nanit US’s store architecture while adapting it for regional compliance (currency, language, payment gateways).</p>
+              </li>
+              <br>
+              <li>Localization:  
+                <p class="pd-section-body">Translated content, adjusted pricing (AED), integrated local payment methods (Stripe) and delivery service (Aramex).</p>
+              </li>
+              <br>
+              <li>Tech Stack: 
+                    <ul class="sublist">
+                      <li>Google Tag Manager & Meta Pixel integration for tracking.</li>
+                      <li>Inventory sync via Shopify apps for real-time stock updates.</li>
+                      <li>Apps for loyalty programs, reviews, and shipping calculators.</li>
+                    </ul>
+              </li>
+            </ul>
+          </p>
+        </div>
+
+        <div>
+          <h3>Result</h3>
+          <!-- ✏ 1–3 sentences: one honest reflection on what you'd do differently. -->
+          <p class="pd-section-body">
+            Delivered a fully functional D2C store within 60 days, driving over +220k AED Sales with ROAS of 9. 
+          </p>
+        </div>
+
+      </div>
+
+      <!-- ══════════════════════════════════════════
+           IMAGE GALLERY
+           ✏ Replace each placeholder div with an <img> tag.
+             You can remove any slot you don't need.
+      ══════════════════════════════════════════ -->
+      <div class="pd-gallery">
+
+        <!-- Full-width image -->
+        <div class="pd-screenshot">
+          <!--
+            ✏ Replace with:
+            <img src="assets/img/nanit_achievement.png" alt="Nanit Achievement">
+          -->
+          <div class="pd-screenshot">
+            <img src="assets/img/nanit_achievement.png" alt="Nanit Achievement">
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ══════════════════════════════════════════
+       MORE PROJECTS
+  ══════════════════════════════════════════ -->
+  <section class="more-projects-section">
+    <h2 class="more-projects-heading">More Projects</h2>
+    <div class="projects-grid" id="more-projects-grid"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer>
+    <p>
+      &copy; 2026 Pyae Phyo Aung &mdash;
+      Built by Vibe Coding with Claude &middot;
+      <a href="index.html#projects">Projects</a>
+    </p>
+  </footer>
+
+  <script src="assets/js/portfolio.js"></script>
+</body>
+</html>
